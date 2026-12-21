@@ -23,9 +23,9 @@
             </p>
             <p class="text-md md:text-2xl">
                 If you don't receive that email or have any other issues please
-                email <a href="mailto:info@methodconf.com" class="text-primary"
-                    >info@methodconf.com</a
-                >
+                email <a href="mailto:info@methodconf.com" class="text-primary">
+                    info@methodconf.com
+                </a>
             </p>
             <br />
             <a

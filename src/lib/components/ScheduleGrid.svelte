@@ -246,8 +246,8 @@
     </div>
 
     {#each sessions as session (session.id)}
-        {@const gridAreaId = createGridAreaId(
-            getEndPath(session.route.path ?? ''),
+        {const gridAreaId = $derived(
+            createGridAreaId(getEndPath(session.route.path ?? '')),
         )}
         <SessionCard
             {session}

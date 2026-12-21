@@ -27,8 +27,8 @@
 
 <div class="content-container">
     <p>
-        If you are not automatically redirected click <a href={resolve('')}
-            >here</a
-        >
+        If you are not automatically redirected click <a href={resolve('')}>
+            here
+        </a>
     </p>
 </div>
