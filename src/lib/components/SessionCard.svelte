@@ -103,8 +103,8 @@
                                                 : '#'}
                                             class="text-primary"
                                         >
-                                            {speakerContent.name}</a
-                                        >
+                                            {speakerContent.name}
+                                        </a>
                                     {/if}{jobTitle ? `: ${jobTitle}` : ''}
                                 </p>
                             {/if}
@@ -167,8 +167,8 @@
                                     : '#'}
                                 class="text-primary"
                             >
-                                {speakerContent.name}</a
-                            >
+                                {speakerContent.name}
+                            </a>
                         {/if}{jobTitle ? `: ${jobTitle}` : ''}
                     </p>
                 {/if}
