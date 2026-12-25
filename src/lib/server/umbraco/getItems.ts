@@ -1,4 +1,4 @@
-import { getUmbracoClient } from '#lib/server/umbraco/client.ts';
+import { cachedContent } from '#lib/server/umbraco/client.ts';
 import { rewriteContentMedia } from '#lib/server/umbraco/publicMedia.ts';
 import type { paths } from '#lib/umbraco/deliveryApiSchema.d.ts';
 import type {
@@ -7,31 +7,20 @@ import type {
 } from '#lib/server/umbraco/types.ts';
 import { normalizeUmbracoContentCollection } from '#lib/server/umbraco/types.ts';
 
-type GetItemsOptions = NonNullable<
-    paths['/umbraco/delivery/api/v2/content']['get']['parameters']['query'] &
-        UmbracoClientOptions
+type Query = NonNullable<
+    paths['/umbraco/delivery/api/v2/content']['get']['parameters']['query']
 >;
 
-export async function getItemsOrDefault(
-    options: GetItemsOptions,
-): Promise<UmbracoContentCollection> {
-    const { data, error } = await getItems(options);
+const getItems = cachedContent((client, query: Query) =>
+    client.GET('/umbraco/delivery/api/v2/content', { params: { query } }),
+);
 
-    if (error || !data) {
-        return { total: 0, items: [] };
-    }
+export async function getItemsOrDefault({
+    requestOptions,
+    ...query
+}: Query & UmbracoClientOptions): Promise<UmbracoContentCollection> {
+    const data = await getItems(query, requestOptions);
+    if (!data) return { total: 0, items: [] };
 
     return normalizeUmbracoContentCollection(rewriteContentMedia(data));
-}
-
-export async function getItems({
-    requestOptions,
-    ...options
-}: GetItemsOptions) {
-    return getUmbracoClient().GET('/umbraco/delivery/api/v2/content', {
-        params: {
-            query: options,
-        },
-        ...requestOptions,
-    });
 }

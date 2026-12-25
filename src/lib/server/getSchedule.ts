@@ -7,7 +7,7 @@ import { treeByRoutePath } from '#lib/server/umbraco/treeByRoutePath.ts';
 import { parseSession } from '#lib/server/parseSession.ts';
 import { getFirstChildNodeOfType } from '#lib/server/umbraco/getChildNodesOfType.ts';
 import { getItemsOrDefault } from '#lib/server/umbraco/getItems.ts';
-import { getUmbracoClient } from '#lib/server/umbraco/client.ts';
+import { cachedContent } from '#lib/server/umbraco/client.ts';
 
 const MAXIMUM_SCHEDULE_ITEMS = 100;
 
@@ -48,17 +48,15 @@ export async function getScheduleItems(
     return treeByRoutePath(withParsedSessions) as ScheduleItem[];
 }
 
+const getConferenceSchedule = cachedContent((client, conferenceId: string) =>
+    client.GET('/api/v1/conference/{conferenceId}/schedule', {
+        params: { path: { conferenceId } },
+    }),
+);
+
 export async function getScheduleGrid(
     conferenceId: string,
 ): Promise<PublicScheduleGridCell[][]> {
-    const { data, error } = await getUmbracoClient().GET(
-        '/api/v1/conference/{conferenceId}/schedule',
-        { params: { path: { conferenceId } } },
-    );
-
-    if (error) {
-        return [];
-    }
-
-    return data.scheduleGrid;
+    const data = await getConferenceSchedule(conferenceId);
+    return data?.scheduleGrid ?? [];
 }
