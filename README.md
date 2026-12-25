@@ -49,6 +49,10 @@ docker run --rm --env-file .env -p 3000:3000 methodconf.com
 
 The Dockerfile builds the app, installs production dependencies, and runs `node build` as a non-root user on port 3000. Environment files stay outside the image. The `frontend-prod` Compose profile loads `.env`; `APP_PORT` controls the host port. The `frontend-dev` profile mounts the project for development commands inside the container.
 
+## Public CMS content
+
+Outside development, public pages, collections and schedules each cache up to 200 results per server process. After 60 seconds, the next request returns the saved result and refreshes it in the background. Temporary CMS failures keep the previous result available until eviction or restart. Requests with custom headers, cache settings or cancellation signals bypass the cache.
+
 ## Umbraco schemas
 
 With `UMBRACO_BASE_URL` pointing to the intended CMS, run:
