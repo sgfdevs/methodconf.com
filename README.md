@@ -51,7 +51,7 @@ The Dockerfile builds the app, installs production dependencies, and runs `node 
 
 ## Public CMS content
 
-Outside development, public pages, collections and schedules each cache up to 200 results per server process. After 60 seconds, the next request returns the saved result and refreshes it in the background. Temporary CMS failures keep the previous result available until eviction or restart. Requests with custom headers, cache settings or cancellation signals bypass the cache.
+Outside development, public pages, collections and schedules share one in-memory cache of up to 200 results per server process. After 60 seconds, the next request returns the saved result and refreshes it in the background. Temporary CMS failures keep the previous result available until eviction or restart. Requests with custom headers, cache settings or cancellation signals bypass the cache.
 
 ## Umbraco schemas
 
