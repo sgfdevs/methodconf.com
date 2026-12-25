@@ -1,4 +1,4 @@
-import { publicCmsRead } from '#lib/server/umbraco/client.ts';
+import { cachedContent } from '#lib/server/umbraco/client.ts';
 import { rewriteContentMedia } from '#lib/server/umbraco/publicMedia.ts';
 import type { paths } from '#lib/umbraco/deliveryApiSchema.d.ts';
 import type {
@@ -11,7 +11,7 @@ type Query = NonNullable<
     paths['/umbraco/delivery/api/v2/content']['get']['parameters']['query']
 >;
 
-const getItems = publicCmsRead((client, query: Query) =>
+const getItems = cachedContent((client, query: Query) =>
     client.GET('/umbraco/delivery/api/v2/content', { params: { query } }),
 );
 

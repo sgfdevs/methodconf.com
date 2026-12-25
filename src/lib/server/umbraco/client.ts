@@ -9,7 +9,7 @@ type Api = deliveryApiPaths & defaultApiPaths;
 type Client = ReturnType<typeof createClient<Api>>;
 type RequestOptions = UmbracoClientOptions['requestOptions'];
 
-function contentPolicy({
+function contentCachePolicy({
     status,
     headers,
 }: Pick<Response, 'status' | 'headers'>) {
@@ -24,7 +24,7 @@ function contentPolicy({
         : 'store';
 }
 
-export function publicCmsRead<Params, Data>(
+export function cachedContent<Params, Data>(
     load: (
         client: Client,
         params: Params,
@@ -48,16 +48,16 @@ export function publicCmsRead<Params, Data>(
         return { data, status: response.status, headers: response.headers };
     }
 
-    const readPublic = cached(
+    const cachedRead = cached(
         (baseUrl: string, params: Params) => read(baseUrl, params),
-        { policy: contentPolicy },
+        { policy: contentCachePolicy },
     );
 
     return async (params: Params, options?: RequestOptions) => {
         const baseUrl = getUmbracoBaseUrl().href;
         const result = options
             ? await read(baseUrl, params, options)
-            : await readPublic(baseUrl, params);
+            : await cachedRead(baseUrl, params);
         return structuredClone(result.data);
     };
 }
